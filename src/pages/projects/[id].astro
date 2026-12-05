@@ -157,15 +157,26 @@ const nextProject = PROJECTS[currentIndex < PROJECTS.length - 1 ? currentIndex +
 
       {sec.images && sec.images.length > 0 && (
         <div
-          class={`img-grid${sec.imageLayout === 'stack' ? ' img-stack' : sec.imageLayout === 'masonry' ? ` img-masonry${sec.masonryColumns ? ' custom-cols' : ''}` : ''}`}
+          class={`img-grid${sec.imageLayout === 'stack' ? ' img-stack' : sec.imageLayout === 'pair' ? ' img-pair' : sec.imageLayout === 'masonry' ? ` img-masonry${sec.masonryColumns ? ' custom-cols' : ''}` : ''}${(sec.frame || sec.frames) ? ' framed' : ''}`}
           style={sec.masonryColumns ? `--cols-d:${sec.masonryColumns.desktop};--cols-t:${sec.masonryColumns.tablet || sec.masonryColumns.mobile};--cols-m:${sec.masonryColumns.mobile}` : undefined}
         >
           {sec.imageLayout === 'masonry' && <div class="masonry-gutter"></div>}
-          {sec.images.map((src, i) => (
-            <div class="ig-cell">
-              <img src={src} alt={`${sec.title} ${i + 1}`} style="opacity:0" onload="this.style.opacity=1" onerror="this.style.opacity=0" />
-            </div>
-          ))}
+          {sec.images.map((src, i) => {
+            const fr = (sec.frames && sec.frames[i]) || sec.frame;
+            const img = <img src={src} alt={`${sec.title} ${i + 1}`} style="opacity:0" onload="this.style.opacity=1" onerror="this.style.opacity=0" />;
+            return (
+              <div class="ig-cell">
+                {fr === 'browser' ? (
+                  <div class="shot shot-browser">
+                    <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i>{sec.frameUrl && <span class="shot-url">{sec.frameUrl}</span>}</div>
+                    {img}
+                  </div>
+                ) : fr === 'card' ? (
+                  <div class="shot shot-card">{img}</div>
+                ) : img}
+              </div>
+            );
+          })}
         </div>
       )}
     </section>
@@ -438,6 +449,21 @@ body:has(#proj-hero) nav:not(.pinned) .n-cta:hover { color: var(--ink); border-c
   width: 100%;
   padding: 0;
 }
+
+/* Pair layout — two images side by side at natural height */
+.img-pair { grid-template-columns: 1fr 1fr; align-items: start; }
+.img-pair .ig-cell { height: auto; min-height: unset; max-height: unset; }
+.img-pair .ig-cell img { height: auto; object-fit: unset; padding: 0; }
+@media (max-width: 768px) { .img-pair { grid-template-columns: 1fr; } }
+
+/* Framed screenshots — read as screenshots, not as part of this site */
+.img-grid.framed { background: transparent; gap: clamp(16px, 2vw, 28px); padding: 0 var(--pad-x) clamp(36px, 5vw, 64px); }
+.img-grid.framed .ig-cell { background: transparent; height: auto; min-height: unset; max-height: unset; overflow: visible; display: block; }
+.img-grid.framed .ig-cell img { width: 100%; height: auto; object-fit: unset; padding: 0; display: block; }
+.shot { width: 100%; border: 1px solid rgba(10,10,10,.14); border-radius: 10px; overflow: hidden; background: #fff; box-shadow: 0 24px 48px -28px rgba(10,10,10,.35); }
+.shot-bar { height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #ecebe6; border-bottom: 1px solid rgba(10,10,10,.08); }
+.shot-bar i { width: 8px; height: 8px; border-radius: 50%; background: #cfccc3; display: block; flex: none; }
+.shot-url { margin-left: 10px; flex: 0 1 320px; height: 15px; border-radius: 8px; background: #fff; color: var(--muted); font-size: .5rem; letter-spacing: .04em; line-height: 15px; padding: 0 10px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 /* Masonry layout — powered by Masonry.js */
 .img-masonry {

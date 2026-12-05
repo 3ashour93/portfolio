@@ -12,12 +12,17 @@ export interface ProjectSection {
   subtitle?: string;
   body?: string;
   images?: string[];
-  imageLayout?: 'grid' | 'stack' | 'masonry';
+  imageLayout?: 'grid' | 'stack' | 'masonry' | 'pair';
   masonryColumns?: {
     desktop: number;
     tablet?: number;
     mobile: number;
   };
+  // Present screenshots inside a frame so they read as screenshots, not as part of this site.
+  // 'browser' = window chrome with address bar; 'card' = bordered card (for images that already have chrome).
+  frame?: 'browser' | 'card';
+  frames?: ('browser' | 'card')[];   // optional per-image override, same order as images
+  frameUrl?: string;                  // text shown in the browser address bar
   embeds?: ProjectEmbed[];
   video?: string; // video URL (mp4, vimeo embed, etc.)
 }
@@ -59,6 +64,7 @@ export interface Project {
 
 export const CATEGORIES = [
   'All',
+  'AI · Digital Experience',
   'Brand Identity',
   'Web Design',
   'UI / UX',
@@ -72,7 +78,7 @@ export const CATEGORIES = [
 
 export const PROFILE = {
   name: 'Omar Ashour',
-  role: 'Creative Director & Brand Designer',
+  role: 'Brand & Digital Experience Lead',
   location: 'Doha, Qatar',
   email: 'omar.ashour.oa@gmail.com',
   phone: '+974 6648 0397',
@@ -101,8 +107,84 @@ export const CLIENTS = [
 
 export const PROJECTS: Project[] = [
   {
-    id: 'dlf-2026',
+    id: 'qicdrc-ai',
     num: '01',
+    badge: 'Live on qicdrc.gov.qa',
+    title: 'QICDRC — AI & Digital Experience',
+    client: 'Qatar International Court & Dispute Resolution Centre',
+    category: 'AI · Digital Experience',
+    categories: ['AI · Digital Experience', 'UI / UX', 'Web Design'],
+    year: '2025–2026',
+    role: 'Proposed and led — with the IT department and technology vendors',
+    tools: ['Figma', 'HTML / CSS / JS', 'Drupal (with vendor)', 'GA4'],
+    tags: ['AI Product', 'Conversational UX', 'UI/UX Design', 'Search & Filtering', 'Arabic RTL', 'Web Design', 'Analytics', 'AI Engine Optimisation'],
+    teaser:
+      "The Qatar International Court's first AI features in production, plus a redesign of the tools lawyers and the public use every day.",
+    overview:
+      "The Qatar International Court's eCourt case-management system and its website are where lawyers, businesses and the public file cases, follow proceedings and find judgments. In 2025–2026 I proposed and led the Court's first AI features and a redesign of these tools, working with the IT department and the technology vendors.",
+    brief:
+      "Judgments are long and written for lawyers, while many of the website's 70,000+ users a year are not. The Judgments search was hard to filter, and eCourt needed a clearer interface for its 1,000+ users. Every change had to work in English and Arabic and pass legal and IT review.",
+    approach:
+      "I started with Ask QICDRC, a website assistant launched in April 2025 that answers questions about filing and procedure and links to the source page. I'm now leading its revamp. Then came the judgments: an AI model drafts a plain-language summary of each published ruling, and the team reviews it before it goes live, so accuracy stays with the Court. I rebuilt the Judgments search front-end (one search bar, multi-select filters, removable chips, cleaner result cards, full Arabic RTL), tested it on the live page, and handed the CSS and JS to the developer. On eCourt I led the UI and UX revisions with IT and the platform vendor. I'm now researching AI engine optimisation so that assistants like ChatGPT cite the Court accurately.",
+    outcome:
+      "Ask QICDRC has been live since April 2025 and is now being revamped. AI judgment summaries have been live since April 2025. ChatGPT referrals to the website grew 126% in one quarter (July to September 2026). The Judgments search redesign and the eCourt revisions are with the vendors for implementation.",
+    heroImage: '/images/projects/qicdrc-ai/hero.jpg',
+    imageLayout: 'stack',
+    images: [],
+    sections: [
+      {
+        id: 'ask-qicdrc',
+        title: 'Ask QICDRC',
+        subtitle: 'Website AI assistant · live since April 2025 · revamp in progress',
+        body:
+          "An assistant on qicdrc.gov.qa that answers questions about filing, procedure and the Court's services, and links each answer to the page it came from. I led the concept, the naming and the conversational UX, and managed delivery with the website vendor.",
+        images: ['/images/projects/qicdrc-ai/ask-qicdrc-revamp.jpg'],
+        imageLayout: 'stack',
+        frame: 'browser',
+        frameUrl: 'qicdrc.gov.qa',
+      },
+      {
+        id: 'ai-summaries',
+        title: 'AI Judgment Summaries',
+        subtitle: 'AI drafts it · the team reviews it · live since April 2025',
+        body:
+          "Every published judgment carries a short AI-generated summary, reviewed and approved by the team before publishing. Readers get the outcome and the reasoning in a paragraph before they open the full ruling.",
+        images: ['/images/projects/qicdrc-ai/ai-summary.jpg'],
+        imageLayout: 'stack',
+        frame: 'browser',
+        frameUrl: 'qicdrc.gov.qa/judgments',
+      },
+      {
+        id: 'judgments-search',
+        title: 'Judgments Search',
+        subtitle: '590+ judgments · multi-select filters · English and Arabic',
+        body:
+          "One search bar instead of eight scattered fields. Judge and Keywords became multi-select lists with removable chips, the date pickers got month and year controls, and the result cards were cleaned up. The same CSS and JS run on the Arabic page, mirrored for right-to-left, and scale down to tablet and mobile.",
+        images: [
+          '/images/projects/qicdrc-ai/judgments-filters.jpg',
+          '/images/projects/qicdrc-ai/judgments-tablet-mobile.jpg',
+        ],
+        imageLayout: 'pair',
+        frames: ['browser', 'card'],
+        frameUrl: 'qicdrc.gov.qa/judgments',
+      },
+      {
+        id: 'ecourt-ux',
+        title: 'eCourt Platform',
+        subtitle: 'Case management for 1,000+ users',
+        body:
+          "Led UI and UX improvements to the Court's case-management platform, used by judges, registry staff, lawyers and litigants, including a redesigned login. Delivered with the IT department and the platform vendor through rounds of reviews and revisions.",
+        images: ['/images/projects/qicdrc-ai/ecourt-dashboard.jpg', '/images/projects/qicdrc-ai/ecourt-case.jpg'],
+        imageLayout: 'pair',
+        frame: 'card',
+      },
+    ],
+    next: 'dlf-2026',
+  },
+
+  {
+    id: 'dlf-2026',
+    num: '02',
     badge: '★ Approved by Minister of Justice',
     title: 'Doha Legal Forum 2026',
     client: 'QICDRC × Ministry of Justice — Qatar',
@@ -121,7 +203,7 @@ export const PROJECTS: Project[] = [
     approach:
       "I developed the visual system around the idea of legal precision meeting architectural scale — clean geometry, authoritative typography, and a restrained palette. Every element was built as a system: scalable, adaptable, cohesive across every surface and screen size. Designed and developed the official forum website end-to-end, including online registration and ticketing flows. Coordinated the on-site filming of panellist and speaker interviews used across the forum's editorial and social outputs.",
     outcome:
-      'Brand identity formally approved by the Minister of Justice of Qatar. Successfully deployed across all event touchpoints for the 2026 forum, including stage design, digital platforms, signage, and printed materials.',
+      "Brand identity formally approved by the Minister of Justice of Qatar and rolled out across stage, website, social, signage, screens and print. The forum welcomed 1,900 participants, 60 speakers across 16 sessions, and delegations from 10 countries and the League of Arab States.",
     heroImage: '/images/projects/dlf-2026/hero.jpg',
     imageLayout: 'masonry',
     images: [
@@ -139,14 +221,14 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'qicdrc',
-    num: '02',
+    num: '03',
     badge: '9+ Year Institutional Partnership',
     title: 'QICDRC Branding',
     client: 'Qatar International Court & Dispute Resolution Centre',
     category: 'Brand Identity · UI/UX · AR',
     categories: ['Brand Identity', 'Web Design', 'UI / UX', 'Editorial · Print', 'Digital Media'],
     year: '2017–Present',
-    role: 'Senior Branding & Digital Specialist',
+    role: 'Senior Branding Specialist',
     tools: ['Figma', 'Illustrator', 'InDesign', 'After Effects', 'Adobe XD', 'AR Kit'],
     tags: ['Brand Identity', 'Brand Guidelines', 'Web Design', 'UI/UX Design', 'Print Design', 'Editorial Design', 'AR Design', 'Motion Design', 'Animation', 'Video Editing', 'Social Media Design', 'Creative Direction'],
     teaser:
@@ -271,7 +353,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'afc-asian-cup',
-    num: '03',
+    num: '04',
     badge: '',
     title: 'AFC Asian Cup 2023 & U23',
     client: 'Asian Football Confederation',
@@ -327,7 +409,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'design-doha',
-    num: '04',
+    num: '05',
     badge: '',
     title: 'Design Doha Biennial',
     client: 'Qatar Creates',
@@ -385,7 +467,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'sifocc',
-    num: '05',
+    num: '06',
     badge: '',
     title: 'SIFoCC International Conference',
     client: 'QICDRC',
@@ -423,7 +505,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'qatar-law-forum',
-    num: '06',
+    num: '07',
     badge: '',
     title: 'Qatar Law Forum 2017',
     client: 'Qatar Law Forum',
@@ -458,7 +540,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'mof-state-budget',
-    num: '07',
+    num: '08',
     badge: '',
     title: 'State of Qatar Annual Budget',
     client: 'Ministry of Finance — Qatar',
@@ -489,7 +571,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'skipcash',
-    num: '08',
+    num: '09',
     badge: '',
     title: 'SkipCash',
     client: 'SkipCash',
@@ -526,7 +608,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'education-above-all',
-    num: '09',
+    num: '10',
     badge: 'Featured on Qatar Airways Flights',
     title: 'Educate A Child — Qatar Airways Campaign',
     client: 'Education Above All × Qatar Airways',
@@ -561,7 +643,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'vitalife',
-    num: '10',
+    num: '11',
     badge: '',
     title: 'VitaLife Brand Identity',
     client: 'VitaLife',
@@ -602,7 +684,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'soul-broth',
-    num: '11',
+    num: '12',
     badge: '',
     title: 'Soul Broth',
     client: 'Soul Broth',
@@ -635,7 +717,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'ehaf',
-    num: '12',
+    num: '13',
     badge: '9 Pages · 800+ Images',
     title: 'EHAF Consulting Engineers',
     client: 'Qatar Consulting Engineering Services — EHAF',
@@ -671,7 +753,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'arabesque',
-    num: '13',
+    num: '14',
     badge: 'MSc Digital Media Design Thesis · University of Edinburgh',
     title: 'Arabesque',
     client: 'MSc Digital Media Design Thesis — University of Edinburgh',
@@ -815,7 +897,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'recyq',
-    num: '14',
+    num: '15',
     badge: "MSc Project · University of Edinburgh",
     title: 'RecyQ — Waste Management App',
     client: 'MSc Digital Media Design — University of Edinburgh',
@@ -848,7 +930,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'creative-coding',
-    num: '15',
+    num: '16',
     badge: 'MSc Coursework · NYU MicroMasters Capstone · Interactive',
     title: 'Creative Coding',
     client: 'University of Edinburgh · NYU MicroMasters',
@@ -960,7 +1042,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'storyboarding',
-    num: '16',
+    num: '17',
     badge: 'Co-writer · Revenge Knows Nothing',
     title: 'Writing & Storyboarding',
     client: 'GreenTree Productions · Edge Pictures',
@@ -1015,7 +1097,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'illustrations',
-    num: '17',
+    num: '18',
     badge: '',
     title: 'Illustrations',
     client: 'Personal · Commissioned',
@@ -1066,7 +1148,7 @@ export const PROJECTS: Project[] = [
 
   {
     id: 'hope-teaser',
-    num: '18',
+    num: '19',
     badge: '',
     title: 'Hope — Short Film Teaser',
     client: "GreenTree Production",
@@ -1094,7 +1176,7 @@ export const PROJECTS: Project[] = [
     linkLabel: 'Watch the Film',
     websiteUrl: 'https://youtu.be/1P3ZgLOy-w8?si=B4hdik7KGIfwB0iM',
     websiteLabel: 'Watch the Film',
-    next: 'dlf-2026',
+    next: 'qicdrc-ai',
   },
 
 ];
