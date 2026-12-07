@@ -21,7 +21,7 @@ const { showBack = false, profile } = Astro.props;
   ) : (
     <div class="n-avail">
       {profile.available && <span class="n-dot"></span>}
-      <span class="n-avail-text">{profile.available ? 'Available for work' : 'Not available'}</span>
+      <span class="n-avail-text">{profile.available ? 'Open to new roles' : 'Not available'}</span>
     </div>
   )}
 
