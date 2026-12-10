@@ -365,7 +365,7 @@ export const PROJECTS: Project[] = [
     tags: ['Brand Identity', 'Motion Design', 'Animation', 'Infographic Design', 'Social Media Design', 'Editorial Design', 'Campaign Design'],
     teaser: "Match-day digital design, infographic videos, and social content for the continent's biggest football tournament.",
     overview:
-      'Led design of match-day digital assets, infographic videos, and social content packages for the AFC Asian Cup 2023 and AFC U23 Asian Cup — two of the most-watched sporting events in Asia.',
+      'Designed social media content promoting the AFC Asian Cup 2023 and AFC U23 Asian Cup — ticketing, marketing campaigns, match stats and infographic videos — two of the most-watched sporting events in Asia.',
     brief:
       'Deliver high-volume, premium digital content under live-event conditions — match-day graphics, animated infographic videos, and campaign materials that needed to feel both immediate and polished.',
     approach:
@@ -396,9 +396,9 @@ export const PROJECTS: Project[] = [
       {
         id: 'infographic-animation',
         title: 'Infographic Animation',
-        subtitle: 'Motion-driven data graphics for broadcast and social',
+        subtitle: 'Motion-driven data graphics for social',
         body:
-          "Animated infographic package for match-day broadcast and social — statistics, lineups, and results rendered as kinetic information graphics that could be tailored in real time to each fixture.",
+          "Animated infographic package for match-day social posts — statistics, lineups, and results rendered as kinetic information graphics that could be tailored in real time to each fixture.",
         video: '',
       },
     ],
