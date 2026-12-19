@@ -262,7 +262,7 @@ export const PROJECTS: Project[] = [
         title: 'Web Presence',
         subtitle: 'QICDRC.gov.qa · Institutional website',
         body:
-          "The public-facing website for QICDRC — structured around case filing, judges' profiles, news, and institutional content. Designed for legal practitioners, journalists, and the general public, in both English and Arabic.",
+          "The public-facing website for QICDRC — structured around case filing, judges' profiles, news, and institutional content. Designed for legal practitioners, journalists, and the general public, in both English and Arabic. I led the website revamp and added its accessibility features. The site serves 70,000+ users and 320,000+ page views a year.",
         imageLayout: 'masonry',
         masonryColumns: { desktop: 3, mobile: 1 },
         images: [
